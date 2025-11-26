@@ -1,0 +1,89 @@
+<div class="home-container">
+  <div class="hero-section">
+    <h1>Dobrodošli u TaskFlow</h1>
+    <p>Napredna aplikacija za upravljanje projektima i timovima. Organizirajte zadatke, pratiite napredak i povećajte produktivnost vašeg tima.</p>
+    <div class="features">
+      <div class="feature-card">
+        <h3>📊 Dashboard</h3>
+        <p>Pregled svih aktivnih projekata i zadataka na jednom mjestu</p>
+      </div>
+      <div class="feature-card">
+        <h3>👥 Tim Management</h3>
+        <p>Upravljajte članovima tima i dodjeljujte zadatke</p>
+      </div>
+      <div class="feature-card">
+        <h3>📈 Analytics</h3>
+        <p>Pratite napredak i analizirajte produktivnost tima</p>
+      </div>
+    </div>
+    
+    <div class="stats-section">
+      <div class="stat-card">
+        <h3>1,247</h3>
+        <p>Aktivnih projekata</p>
+      </div>
+      <div class="stat-card">
+        <h3>5,892</h3>
+        <p>Završenih zadataka</p>
+      </div>
+      <div class="stat-card">
+        <h3>98%</h3>
+        <p>Zadovoljstvo korisnika</p>
+      </div>
+    </div>
+
+    <!-- Weather Section -->
+    <div class="weather-section">
+      <h2>🌤️ Vremenska prognoza</h2>
+      
+      <!-- City Selector -->
+      <!-- 2way binding za sinhronizaciju -->
+      <div class="city-selector">
+        <label for="citySelect">Odaberite grad:</label>
+        <select id="citySelect" [(ngModel)]="selectedCity" (change)="onCityChange(selectedCity)" class="city-dropdown">
+          <option *ngFor="let city of availableCities" [value]="city">{{ city }}</option>
+        </select>
+      </div>
+      
+      <div class="weather-card" *ngIf="weatherData && !weatherLoading">
+        <div class="weather-info">
+          <h3>{{ weatherData.city }}<span *ngIf="weatherData.country">, {{ weatherData.country }}</span></h3>
+          <div class="weather-main">
+            <span class="temperature">{{ weatherData.temperature }}°C</span>
+            <span class="description">{{ weatherData.description }}</span>
+            <span *ngIf="weatherData.feelsLike" class="feels-like">Osjeća se kao {{ weatherData.feelsLike }}°C</span>
+          </div>
+          <div class="weather-details">
+            <div class="detail">
+              <span class="label">Vlažnost:</span>
+              <span class="value">{{ weatherData.humidity }}%</span>
+            </div>
+            <div class="detail">
+              <span class="label">Vjetar:</span>
+              <span class="value">{{ weatherData.windSpeed }} km/h</span>
+            </div>
+            <div class="detail" *ngIf="weatherData.pressure">
+              <span class="label">Tlak:</span>
+              <span class="value">{{ weatherData.pressure }} hPa</span>
+            </div>
+            <div class="detail">
+              <span class="label">Ažurirano:</span>
+              <span class="value">{{ weatherData.timestamp | date:'HH:mm' }}</span>
+            </div>
+          </div>
+          <div class="weather-source" *ngIf="weatherSource">
+            <small>Izvor: Visual Crossing API</small>
+          </div>
+        </div>
+      </div>
+      
+      <div class="weather-loading" *ngIf="weatherLoading">
+        <p>Učitavam vremensku prognozu...</p>
+      </div>
+      
+      <div class="weather-error" *ngIf="weatherError">
+        <p>{{ weatherError }}</p>
+      </div>
+    </div>
+  </div>
+</div>

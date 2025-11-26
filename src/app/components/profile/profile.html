@@ -1,0 +1,42 @@
+<div class="profile-container">
+  <h1>Moj Profil</h1>
+  
+  <div class="profile-section">
+    <div class="profile-picture-section">
+      <div class="profile-picture">
+        <img *ngIf="profilePicture" [src]="profilePicture" alt="Profilna slika">
+        <div *ngIf="!profilePicture" class="default-avatar">👤</div>
+      </div>
+      <div class="upload-section">
+        <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" style="display: none;">
+        <button (click)="fileInput.click()" class="upload-btn">Promijeni sliku</button>
+        <button *ngIf="selectedFile && !isUploading" (click)="uploadImage()" class="upload-btn primary">Spremi promjene</button>
+        <button *ngIf="isUploading" class="upload-btn primary" disabled>Učitavam...</button>
+        <button *ngIf="profilePicture" (click)="downloadImage()" class="upload-btn download">📥 Preuzmi sliku</button>
+      </div>
+    </div>
+    
+    <div class="profile-info">
+      <div class="info-card">
+        <h3>Informacije o korisniku</h3>
+        <p><strong>Ime i prezime:</strong> {{ user.name || 'Test Korisnik' }}</p>
+        <p><strong>Email:</strong> {{ user.email || 'test@example.com' }}</p>
+        <p><strong>Pozicija:</strong> Project Manager</p>
+        <p><strong>Tim:</strong> Development Team Alpha</p>
+        <p><strong>Član od:</strong> {{ user.createdAt | date:'dd.MM.yyyy' }}</p>
+      </div>
+      
+      <div class="info-card">
+        <h3>Statistike</h3>
+        <p><strong>Aktivni projekti:</strong> 12</p>
+        <p><strong>Završeni zadaci:</strong> 156</p>
+        <p><strong>Timski rating:</strong> ⭐⭐⭐⭐⭐ (4.8/5)</p>
+        <p><strong>Posljednja aktivnost:</strong> Prije 2 sata</p>
+      </div>
+    </div>
+  </div>
+  
+  <div *ngIf="message" class="message" [class.success]="messageType === 'success'" [class.error]="messageType === 'error'">
+    {{ message }}
+  </div>
+</div>

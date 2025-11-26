@@ -1,0 +1,47 @@
+<div class="tasks-container">
+  <h1>📋 Upravljanje zadacima</h1>
+
+  <!-- Add Task Form -->
+  <div class="add-task-section">
+    <h2>Dodaj novi zadatak</h2>
+    <form (ngSubmit)="addTask()" class="task-form">
+      <div class="form-group">
+        <label>Naslov zadatka:</label>
+        <input type="text" [(ngModel)]="newTask.title" name="title" placeholder="Unesite naslov zadatka" required>
+      </div>
+      <div class="form-group">
+        <label>Opis zadatka:</label>
+        <textarea [(ngModel)]="newTask.description" name="description" placeholder="Unesite opis zadatka (opcionalno)"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Dodaj zadatak</button>
+    </form>
+  </div>
+
+  <!-- Tasks List -->
+  <div class="tasks-list-section">
+    <h2>Lista zadataka ({{ tasks.length }})</h2>
+    
+    <div *ngIf="tasks.length === 0" class="empty-state">
+      <p>📝 Nema zadataka. Dodajte prvi zadatak!</p>
+    </div>
+
+    <div *ngFor="let task of tasks" class="task-card" [class.completed]="task.completed">
+      <div class="task-content">
+        <h3>{{ task.title }}</h3>
+        <p *ngIf="task.description">{{ task.description }}</p>
+        <small class="task-date">Kreiran: {{ task.createdAt | date:'dd.MM.yyyy HH:mm' }}</small>
+      </div>
+      <div class="task-actions">
+        <button (click)="toggleTask(task)" class="btn" [class.btn-success]="!task.completed" [class.btn-warning]="task.completed">
+          {{ task.completed ? '🔄 Označi kao nezavršeno' : '✅ Označi kao završeno' }}
+        </button>
+        <button (click)="deleteTask(task)" class="btn btn-delete">🗑️ Obriši</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="message" class="message" [class.success]="messageType === 'success'" [class.error]="messageType === 'error'">
+    {{ message }}
+  </div>
+</div>

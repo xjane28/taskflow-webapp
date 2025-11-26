@@ -1,0 +1,16 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <h1 class="nav-title">TaskFlow</h1>
+    <ul class="nav-menu">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a></li>
+      <li><a routerLink="/tasks" routerLinkActive="active">Zadaci</a></li>
+      <li><a routerLink="/profile" routerLinkActive="active">Profil</a></li>
+      <li><a routerLink="/admin" routerLinkActive="active">Admin</a></li>
+      <li><a routerLink="/about" routerLinkActive="active">O nama</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
